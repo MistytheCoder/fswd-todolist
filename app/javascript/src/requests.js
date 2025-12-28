@@ -1,43 +1,60 @@
 import $ from 'jquery';
 
-// Set CSRF token once
 $.ajaxSetup({
   headers: {
     'X-CSRF-Token': $('meta[name="csrf-token"]').attr('content')
   }
 });
 
-var indexTasks = function () {
+// Get all tasks
+export var indexTasks = function (successCB, errorCB) {
   $.ajax({
     type: 'GET',
-    url: '/tasks?api_key=1',
-    success: function (response) {
-      console.log(response);
-    },
-    error: function (request, errorMsg) {
-      console.log(request, errorMsg);
-    }
+    url: 'api/tasks?api_key=1',
+    success: successCB,
+    error: errorCB
   });
 };
 
-indexTasks();
-
-var postTask = function (content) {
+// Create new task
+export var postTask = function (content, successCB, errorCB) {
   $.ajax({
     type: 'POST',
-    url: '/tasks?api_key=1',
+    url: 'api/tasks?api_key=1',
     data: {
-      task: {
-        content: content
-      }
+      task: { content: content }
     },
-    success: function (response) {
-      console.log(response);
-    },
-    error: function (request, errorMsg) {
-      console.log(request, errorMsg);
-    }
+    success: successCB,
+    error: errorCB
   });
 };
 
-postTask('this is some task...');
+// Delete task
+export var deleteTask = function (taskId, successCB, errorCB) {
+  $.ajax({
+    type: 'DELETE',
+    url: 'api/tasks/' + taskId + '?api_key=1',
+    success: successCB,
+    error: errorCB
+  });
+};
+
+// Mark complete
+export var markComplete = function (taskId, successCB, errorCB) {
+  $.ajax({
+    type: 'PUT',
+    url: 'api/tasks/' + taskId + '/mark_complete?api_key=1',
+    success: successCB,
+    error: errorCB
+  });
+};
+
+// Mark active
+export var markActive = function (taskId, successCB, errorCB) {
+  $.ajax({
+    type: 'PUT',
+    url: 'api/tasks/' + taskId + '/mark_active?api_key=1',
+    success: successCB,
+    error: errorCB
+  });
+};
